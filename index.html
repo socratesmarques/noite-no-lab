@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noite no Lab</title>
+<meta name="claude:search" content="Escape room em 3D no navegador, em português. Você acorda trancado num laboratório de computação na véspera de Natal e precisa sair usando lupa, terminal Linux, impressora 3D e uma fechadura digital. Sala escura com pisca-pisca, mural azul e um robô escondido. Também: jogo de fuga, puzzle em primeira pessoa.">
+<meta name="description" content="Um escape room 3D no Laboratório de Sistemas e Dados. Você dormiu no teclado e a porta trancou.">
+<meta name="theme-color" content="#111B34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111B34'/%3E%3Ccircle cx='11' cy='17' r='5' fill='%2386C5FF'/%3E%3Ccircle cx='21' cy='17' r='5' fill='%2386C5FF'/%3E%3Ccircle cx='12' cy='16' r='2.2' fill='%23111B34'/%3E%3Ccircle cx='22' cy='16' r='2.2' fill='%23111B34'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="palco" aria-label="Sala do laboratório em 3D"></canvas>
+
+<main id="inicio">
+  <div>
+    <h1>Noite no Lab</h1>
+    <p>Véspera de Natal, 23:47. Você dormiu em cima do teclado, todo mundo foi embora e a fechadura digital trancou a porta.</p>
+    <p>Dá pra sair. Está tudo aqui dentro.</p>
+    <div class="botoes">
+      <button id="jogar" class="forte">Acordar</button>
+      <button id="continuar" hidden>Continuar de onde parei</button>
+    </div>
+    <dl>
+      <div><dt>Olhar</dt><dd>arraste</dd></div>
+      <div><dt>Andar</dt><dd>clique no chão ou WASD</dd></div>
+      <div><dt>Mexer</dt><dd>clique nas coisas</dd></div>
+    </dl>
+  </div>
+</main>
+
+<div id="hud" hidden>
+  <div id="estado"><time id="relogio">23:47:00</time><span id="objetivo"></span></div>
+  <div id="acoes">
+    <button id="bt-lupa" hidden aria-pressed="false">Lupa 3×</button>
+    <button id="bt-dica">Dica</button>
+    <button id="bt-som" aria-pressed="true">Som</button>
+  </div>
+  <div id="mao" hidden></div>
+  <button id="voltar" hidden>Voltar</button>
+</div>
+<div id="nome" hidden></div>
+<div id="lente" hidden></div>
+<p id="fala" role="status" aria-live="polite" hidden></p>
+
+<section id="terminal" aria-label="Terminal do computador" hidden>
+  <header><span>bancada</span><button id="fecha-terminal">Levantar</button></header>
+  <pre id="saida" tabindex="0"></pre>
+  <form id="form-linha">
+    <label id="prompt" for="linha"></label>
+    <input id="linha" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+  </form>
+  <div id="atalhos">
+    <button type="button" data-t="tab">Tab</button><button type="button" data-t="cima">Anterior</button><button type="button" data-t=" | ">|</button><button type="button" data-t="*">*</button><button type="button" data-t="/">/</button><button type="button" data-t="_">_</button>
+  </div>
+</section>
+
+<dialog id="papel" aria-labelledby="papel-t">
+  <article>
+    <h2 id="papel-t">Capítulo 7: tubos</h2>
+    <p>Um programa pode entregar o que escreve direto para outro programa. Basta uma barra vertical entre os dois:</p>
+    <pre>ls | grep foto | sort</pre>
+    <p>O <code>ls</code> lista, o <code>grep</code> filtra, o <code>sort</code> ordena. Tudo ao mesmo tempo, sem copiar nada. Quando a pressa é grande, tubo ganha de dedo.</p>
+    <aside>
+      <p>Pra quem ficar até tarde: a senha do PC está na <b>etiqueta do ar-condicionado</b>.</p>
+      <p>Escrevi bem pequeno. Quem não enxergar, use a lupa. Está em alguma <b>gaveta</b>.</p>
+    </aside>
+  </article>
+  <form method="dialog"><button class="forte" id="fecha-papel">Fechar o livro</button></form>
+</dialog>
+
+<section id="fim" hidden>
+  <div>
+    <h2>Neve em Maranguape?</h2>
+    <p id="fim-texto"></p>
+    <ul id="conquistas"></ul>
+    <p class="mole">Talvez você ainda esteja com a cara no teclado. Feliz Natal, LSD.</p>
+    <button id="de-novo" class="forte">Dormir de novo</button>
+  </div>
+</section>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

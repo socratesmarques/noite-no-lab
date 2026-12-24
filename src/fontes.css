@@ -1,0 +1,4 @@
+/* Só o subconjunto latino: cobre o português e mantém o arquivo único pequeno. */
+@font-face { font-family: 'Montserrat Variable'; font-weight: 100 900; font-display: swap; src: url('../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono Variable'; font-weight: 100 800; font-display: swap; src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat Variable'; font-weight: 400 700; font-display: swap; src: url('../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2') format('woff2'); }
