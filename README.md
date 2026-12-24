@@ -2,13 +2,15 @@
 
 Um escape room em 3D dentro do Laboratório de Sistemas e Dados (IFCE Maranguape). Roda no navegador, no computador ou no celular.
 
+**[Jogar agora](https://socratesmarques.github.io/noite-no-lab/)**
+
 ![Tela inicial: o laboratório escuro, com pisca-pisca e a serra na janela](docs/inicio.jpg)
 
 É véspera de Natal, 23:47. Você dormiu em cima do teclado, todo mundo foi embora e a fechadura digital trancou a porta. Para sair, só com o que existe na sala: uma lupa, um terminal Linux, uma impressora 3D e um robô que não para de se esconder.
 
 ![A sala com a luz acesa, montada a partir da foto do laboratório](docs/sala.jpg)
 
-## Jogar
+## Rodar no seu computador
 
 ```bash
 npm install
@@ -82,7 +84,7 @@ Para mexer nos enigmas, comece por `src/jogo/estado.ts` (etapas e dicas) e `src/
 
 ## Publicar
 
-O workflow `publicar.yml` coloca o jogo no GitHub Pages a cada push na `main`. Antes, ative uma vez em Settings > Pages > Source: GitHub Actions. No plano gratuito do GitHub, o Pages só funciona com o repositório público.
+O workflow `publicar.yml` atualiza o [site do jogo](https://socratesmarques.github.io/noite-no-lab/) a cada push na `main`. Em um fork, ative antes, uma vez, em Settings > Pages > Source: GitHub Actions. No plano gratuito do GitHub, o Pages só funciona com o repositório público.
 
 ## Créditos
 
