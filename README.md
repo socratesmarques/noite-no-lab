@@ -82,7 +82,7 @@ Para mexer nos enigmas, comece por `src/jogo/estado.ts` (etapas e dicas) e `src/
 
 ## Publicar
 
-O workflow `publicar.yml` coloca o jogo no GitHub Pages a cada push na `main`. Antes, ative uma vez em Settings > Pages > Source: GitHub Actions.
+O workflow `publicar.yml` coloca o jogo no GitHub Pages a cada push na `main`. Antes, ative uma vez em Settings > Pages > Source: GitHub Actions. No plano gratuito do GitHub, o Pages só funciona com o repositório público.
 
 ## Créditos
 
