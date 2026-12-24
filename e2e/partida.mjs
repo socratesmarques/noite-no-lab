@@ -12,12 +12,13 @@ const COMPUTADOR = { luz: true, livro: true, gaveta: true, lupa: true, logado: t
 const SO = process.argv[2]
 
 async function trecho(titulo, salvo, jogar) {
-  if (SO && SO !== titulo) return
+  if (SO && SO !== titulo) return false
   const navegador = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
+  const erros = [], inicio = Date.now()
   try {
     const p = await navegador.newPage({ viewport: { width: 640, height: 400 } })
-    const erros = []
     p.on('pageerror', e => erros.push(e.message))
+    p.on('console', m => { if (m.type() === 'error') console.log(`    ${titulo}: ${m.text().slice(0, 300)}`) })
     p.setDefaultTimeout(25000)
     const espera = (f, ...a) => p.waitForFunction(f, ...a)
     const estado = () => p.evaluate(() => lab.partida().e)
@@ -36,12 +37,16 @@ async function trecho(titulo, salvo, jogar) {
     const digitar = async l => { await p.fill('#linha', l); await p.press('#linha', 'Enter'); return p.textContent('#saida') }
     const sentar = async () => { await clicar('pc', 0, -1.7); await p.waitForSelector('#terminal:not([hidden])') }
     await p.goto(PAGINA)
+    console.log(`    ${titulo}: página carregada em ${((Date.now() - inicio) / 1000).toFixed(1)} s`)
     await espera(() => window.lab)
+    console.log(`    ${titulo}: jogo pronto em ${((Date.now() - inicio) / 1000).toFixed(1)} s`)
     // Grava uma vez só, depois de carregar: um initScript rodaria de novo em cada recarga.
     if (salvo) await p.evaluate(e => { localStorage.setItem('noite-no-lab:1', JSON.stringify(e)); document.getElementById('continuar').hidden = false }, { semente: 42, ...salvo })
     await p.click(salvo ? '#continuar' : '#jogar')
     await jogar({ p, espera, estado, passo, clicar, digitar, sentar })
     assert.deepEqual(erros, [])
+  } catch (e) {
+    throw new Error(`${titulo}: ${e.message}\nerros da página: ${JSON.stringify(erros)}`)
   } finally { await navegador.close() }
 }
 
@@ -97,7 +102,8 @@ const resultados = await Promise.allSettled([
     await passo('começa outra partida', async () => { await p.click('#de-novo'); await espera(() => !lab.partida().e.luz && !lab.partida().e.porta) })
   }),
 ])
+if (SO && resultados.every(r => r.value === false)) { console.error(`Não existe o trecho "${SO}".`); process.exit(1) }
 const falhas = resultados.filter(r => r.status === 'rejected')
 for (const f of falhas) console.error('\nFALHOU', f.reason.message)
 if (falhas.length) process.exit(1)
-console.log('\nPartida completa, do teclado à neve.')
+console.log(SO ? `\nTrecho "${SO}" completo.` : '\nPartida completa, do teclado à neve.')
